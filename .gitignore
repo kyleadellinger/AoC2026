@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+*.secret
+secrets/*
+
+# Virtual environments
+.venv
+.ruff_cache
+.vscode
+localhack/
+in_data/
