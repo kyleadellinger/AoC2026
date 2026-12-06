@@ -24,7 +24,7 @@ def one_first_part():
         if not line.isspace():
             tally[line.strip()] += 1
     top3 = tally.most_common(3)
-    print(f"Top 3: {top3}")
+    #print(f"Top 3: {top3}")
 
     to_multiply = [int(x[0]) for x in top3]
     return to_multiply[0] * to_multiply[1] * to_multiply[2]
@@ -58,12 +58,12 @@ def controller():
 
     if args.second_part:
         if len(day) > 1:
-            print(f"Answer: {day[1]()}")
+            print(f"Day {args.day} part 2 answer:\n{day[1]()}")
         else:
             print(f"Day {args.day} part 2 not figured yet")
             return
     else:
-        print(day[0]())
+        print(f"Day {args.day} part 1 answer:\n{day[0]()}")
 
 if __name__ == "__main__":
     controller()
