@@ -90,6 +90,45 @@ def two_first_part(example_seq: str = None):
 
     return main_tally
 
+def two_second_part(example_seq: str = None):
+    """
+    rearrange existing example seq to travel farthest differences first,
+    then provide that total distance traveled
+
+    >>> two_second_part('rybryb') # rearr to rrbbyy
+    32
+
+    >>> two_second_part('vrvbvg') # rearr to rvvvbg
+    33
+
+    >>> two_second_part('groovyyoyo')
+    55
+
+    >>> two_second_part('roygbvroygbvroygbv')
+    103
+
+    """
+    Roy = cycle('roygbv')
+
+    if example_seq:
+        code_seq = example_seq
+    else:
+        code_seq = next(gen_reader(_day2_file)).strip()
+
+    # so the letters would always follow sameish pattern:
+    # start on r, so r is the furthest each time.
+    # when out of r's, v would be next,
+    # then b, then g, y, o
+    golden_order = "rvbgyo"
+    new_order = ""
+
+    code_seq_breakdown = Counter(code_seq)
+    for g in golden_order:
+        n = code_seq_breakdown[g]
+        new_order += (g * n)
+    #return new_order
+    return two_first_part(new_order)
+
 
 def controller():
     parser = argparse.ArgumentParser()
@@ -99,7 +138,7 @@ def controller():
 
     days = {
             "one": [one_first_part, one_second_part],
-            "two": [two_first_part,],
+            "two": [two_first_part, two_second_part],
             }
 
     args = parser.parse_args()
